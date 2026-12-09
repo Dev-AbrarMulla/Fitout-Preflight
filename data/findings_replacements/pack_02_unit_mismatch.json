@@ -1,0 +1,47 @@
+{
+  "result": {
+    "pack_id": "pack_02_unit_mismatch",
+    "ruleset_version": "1.0",
+    "status": "ready",
+    "blocker_count": 0,
+    "warning_count": 0,
+    "findings": [],
+    "review_items": [
+      {
+        "file_name": "appointment_letter.pdf",
+        "field": "tenant_name",
+        "value": "Cedar & Thread Fashion LLC",
+        "confidence": 0.609,
+        "page": 1
+      },
+      {
+        "file_name": "appointment_letter.pdf",
+        "field": "unit_number",
+        "value": "Unit 204",
+        "confidence": 0.414,
+        "page": 1
+      },
+      {
+        "file_name": "drawing_A-101.pdf",
+        "field": "document_type",
+        "value": "drawing",
+        "confidence": 0.494,
+        "page": null
+      },
+      {
+        "file_name": "ejari.pdf",
+        "field": "document_type",
+        "value": "ejari",
+        "confidence": 0.494,
+        "page": null
+      }
+    ]
+  },
+  "diff": {
+    "cleared": [
+      "mismatch:unit_number:noc.pdf"
+    ],
+    "opened": [],
+    "unchanged": []
+  }
+}

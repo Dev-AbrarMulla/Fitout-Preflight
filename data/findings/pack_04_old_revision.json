@@ -1,0 +1,90 @@
+{
+  "pack_id": "pack_04_old_revision",
+  "ruleset_version": "1.0",
+  "status": "not_ready",
+  "blocker_count": 1,
+  "warning_count": 0,
+  "findings": [
+    {
+      "id": "outdated_revision:drawing_revision:drawing_A-101.pdf",
+      "rule_id": "R1",
+      "type": "outdated_revision",
+      "severity": "blocker",
+      "field": "drawing_revision",
+      "documents": [
+        "drawing_A-101.pdf"
+      ],
+      "expected": "Rev C",
+      "evidence": [
+        {
+          "file_name": "drawing_A-101.pdf",
+          "document_type": "drawing",
+          "field": "drawing_revision",
+          "value": "B",
+          "normalized": "B",
+          "confidence": 0.808,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                12.6622,
+                10.3517,
+                12.7671,
+                10.3517,
+                12.7671,
+                10.4657,
+                12.6622,
+                10.4657
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "noc.pdf",
+          "document_type": "noc",
+          "field": "drawing_revision",
+          "value": "Revision C",
+          "normalized": "C",
+          "confidence": 0.875,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                4.7175,
+                4.4171,
+                5.4492,
+                4.4175,
+                5.4491,
+                4.6113,
+                4.7174,
+                4.6109
+              ]
+            }
+          ],
+          "needs_review": false
+        }
+      ],
+      "needs_review": false,
+      "detail": "Drawing A-101 is Rev B; the NOC approves Rev C"
+    }
+  ],
+  "review_items": [
+    {
+      "file_name": "appointment_letter.pdf",
+      "field": "unit_number",
+      "value": "Unit F-08",
+      "confidence": 0.464,
+      "page": 1
+    },
+    {
+      "file_name": "drawing_A-101.pdf",
+      "field": "document_type",
+      "value": "drawing",
+      "confidence": 0.527,
+      "page": null
+    }
+  ]
+}

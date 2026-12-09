@@ -1,0 +1,44 @@
+{
+  "pack_id": "pack_03_missing_noc",
+  "ruleset_version": "1.0",
+  "status": "not_ready",
+  "blocker_count": 1,
+  "warning_count": 0,
+  "findings": [
+    {
+      "id": "missing_document:noc",
+      "rule_id": "C1",
+      "type": "missing_document",
+      "severity": "blocker",
+      "field": "document_type",
+      "documents": [],
+      "expected": "noc",
+      "evidence": [],
+      "needs_review": true,
+      "detail": "No NOC in the pack"
+    }
+  ],
+  "review_items": [
+    {
+      "file_name": "appointment_letter.pdf",
+      "field": "drawing_revision",
+      "value": "Revision C",
+      "confidence": 0.66,
+      "page": 1
+    },
+    {
+      "file_name": "appointment_letter.pdf",
+      "field": "unit_number",
+      "value": "Unit G-12",
+      "confidence": 0.385,
+      "page": 1
+    },
+    {
+      "file_name": "drawing_A-101.pdf",
+      "field": "document_type",
+      "value": "drawing",
+      "confidence": 0.373,
+      "page": null
+    }
+  ]
+}

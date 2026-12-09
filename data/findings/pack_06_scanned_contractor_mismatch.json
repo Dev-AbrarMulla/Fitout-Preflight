@@ -1,0 +1,157 @@
+{
+  "pack_id": "pack_06_scanned_contractor_mismatch",
+  "ruleset_version": "1.0",
+  "status": "not_ready",
+  "blocker_count": 1,
+  "warning_count": 0,
+  "findings": [
+    {
+      "id": "mismatch:contractor_name:appointment_letter.pdf",
+      "rule_id": "X3",
+      "type": "mismatch",
+      "severity": "blocker",
+      "field": "contractor_name",
+      "documents": [
+        "appointment_letter.pdf"
+      ],
+      "expected": "Meridian Interior Works LLC",
+      "evidence": [
+        {
+          "file_name": "appointment_letter.pdf",
+          "document_type": "appointment_letter",
+          "field": "contractor_name",
+          "value": "Falcon Fit-Out Contracting LLC",
+          "normalized": "FALCON FIT-OUT CONTRACTING LLC",
+          "confidence": 0.725,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                0.7806,
+                3.5708,
+                2.8891,
+                3.5766,
+                2.8886,
+                3.7541,
+                0.7801,
+                3.7483
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "drawing_A-101.pdf",
+          "document_type": "drawing",
+          "field": "contractor_name",
+          "value": "Meridian Interior Works LLC",
+          "normalized": "MERIDIAN INTERIOR WORKS LLC",
+          "confidence": 0.781,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                12.7072,
+                9.3107,
+                14.2065,
+                9.3107,
+                14.2065,
+                9.4372,
+                12.7072,
+                9.4372
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "noc.pdf",
+          "document_type": "noc",
+          "field": "contractor_name",
+          "value": "Meridian Interior Works LLC.",
+          "normalized": "MERIDIAN INTERIOR WORKS LLC",
+          "confidence": 0.414,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                1.6169,
+                4.2811,
+                3.5754,
+                4.2243,
+                3.5803,
+                4.3925,
+                1.6218,
+                4.4493
+              ]
+            }
+          ],
+          "needs_review": true
+        }
+      ],
+      "needs_review": true,
+      "detail": "Appointment letter says Falcon Fit-Out Contracting LLC; drawing A-101 and NOC say Meridian Interior Works LLC"
+    }
+  ],
+  "review_items": [
+    {
+      "file_name": "appointment_letter.pdf",
+      "field": "unit_number",
+      "value": "Unit B-21",
+      "confidence": 0.385,
+      "page": 1
+    },
+    {
+      "file_name": "drawing_A-101.pdf",
+      "field": "document_type",
+      "value": "drawing",
+      "confidence": 0.652,
+      "page": null
+    },
+    {
+      "file_name": "noc.pdf",
+      "field": "contractor_name",
+      "value": "Meridian Interior Works LLC.",
+      "confidence": 0.414,
+      "page": 1
+    },
+    {
+      "file_name": "noc.pdf",
+      "field": "document_date",
+      "value": "2026-11-13",
+      "confidence": 0.617,
+      "page": 1
+    },
+    {
+      "file_name": "noc.pdf",
+      "field": "drawing_number",
+      "value": "A-101",
+      "confidence": 0.534,
+      "page": 1
+    },
+    {
+      "file_name": "noc.pdf",
+      "field": "drawing_revision",
+      "value": "Revision C",
+      "confidence": 0.495,
+      "page": 1
+    },
+    {
+      "file_name": "noc.pdf",
+      "field": "tenant_name",
+      "value": "Arcadia Sports Gear LLC",
+      "confidence": 0.414,
+      "page": 1
+    },
+    {
+      "file_name": "noc.pdf",
+      "field": "unit_number",
+      "value": "Unit B-21",
+      "confidence": 0.506,
+      "page": 1
+    }
+  ]
+}

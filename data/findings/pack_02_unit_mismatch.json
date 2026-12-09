@@ -1,0 +1,154 @@
+{
+  "pack_id": "pack_02_unit_mismatch",
+  "ruleset_version": "1.0",
+  "status": "not_ready",
+  "blocker_count": 1,
+  "warning_count": 0,
+  "findings": [
+    {
+      "id": "mismatch:unit_number:noc.pdf",
+      "rule_id": "X1",
+      "type": "mismatch",
+      "severity": "blocker",
+      "field": "unit_number",
+      "documents": [
+        "noc.pdf"
+      ],
+      "expected": "Unit 204",
+      "evidence": [
+        {
+          "file_name": "appointment_letter.pdf",
+          "document_type": "appointment_letter",
+          "field": "unit_number",
+          "value": "Unit 204",
+          "normalized": "204",
+          "confidence": 0.414,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                4.3527,
+                2.8758,
+                5.0197,
+                2.8725,
+                5.0206,
+                3.0559,
+                4.3536,
+                3.0592
+              ]
+            }
+          ],
+          "needs_review": true
+        },
+        {
+          "file_name": "drawing_A-101.pdf",
+          "document_type": "drawing",
+          "field": "unit_number",
+          "value": "Unit 204",
+          "normalized": "204",
+          "confidence": 0.892,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                12.6541,
+                8.9486,
+                13.1141,
+                8.9486,
+                13.1141,
+                9.0627,
+                12.6541,
+                9.0627
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "ejari.pdf",
+          "document_type": "ejari",
+          "field": "unit_number",
+          "value": "204",
+          "normalized": "204",
+          "confidence": 0.934,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                3.448,
+                4.6397,
+                3.6962,
+                4.6397,
+                3.6962,
+                4.7737,
+                3.448,
+                4.7737
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "noc.pdf",
+          "document_type": "noc",
+          "field": "unit_number",
+          "value": "Unit 240",
+          "normalized": "240",
+          "confidence": 0.904,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                4.693,
+                3.9106,
+                5.264,
+                3.9113,
+                5.2638,
+                4.1046,
+                4.6928,
+                4.1039
+              ]
+            }
+          ],
+          "needs_review": false
+        }
+      ],
+      "needs_review": true,
+      "detail": "NOC says Unit 240; appointment letter, drawing A-101 and Ejari say Unit 204"
+    }
+  ],
+  "review_items": [
+    {
+      "file_name": "appointment_letter.pdf",
+      "field": "tenant_name",
+      "value": "Cedar & Thread Fashion LLC",
+      "confidence": 0.609,
+      "page": 1
+    },
+    {
+      "file_name": "appointment_letter.pdf",
+      "field": "unit_number",
+      "value": "Unit 204",
+      "confidence": 0.414,
+      "page": 1
+    },
+    {
+      "file_name": "drawing_A-101.pdf",
+      "field": "document_type",
+      "value": "drawing",
+      "confidence": 0.494,
+      "page": null
+    },
+    {
+      "file_name": "ejari.pdf",
+      "field": "document_type",
+      "value": "ejari",
+      "confidence": 0.494,
+      "page": null
+    }
+  ]
+}

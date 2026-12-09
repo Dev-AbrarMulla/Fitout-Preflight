@@ -1,0 +1,185 @@
+{
+  "pack_id": "pack_07_demo_three_issues",
+  "ruleset_version": "1.0",
+  "status": "not_ready",
+  "blocker_count": 3,
+  "warning_count": 0,
+  "findings": [
+    {
+      "id": "missing_document:noc",
+      "rule_id": "C1",
+      "type": "missing_document",
+      "severity": "blocker",
+      "field": "document_type",
+      "documents": [],
+      "expected": "noc",
+      "evidence": [],
+      "needs_review": true,
+      "detail": "No NOC in the pack"
+    },
+    {
+      "id": "outdated_revision:drawing_revision:drawing_A-101.pdf",
+      "rule_id": "R1",
+      "type": "outdated_revision",
+      "severity": "blocker",
+      "field": "drawing_revision",
+      "documents": [
+        "drawing_A-101.pdf"
+      ],
+      "expected": "Rev C",
+      "evidence": [
+        {
+          "file_name": "drawing_A-101.pdf",
+          "document_type": "drawing",
+          "field": "drawing_revision",
+          "value": "B",
+          "normalized": "B",
+          "confidence": 0.874,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                12.6622,
+                10.3517,
+                12.7671,
+                10.3517,
+                12.7671,
+                10.4657,
+                12.6622,
+                10.4657
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "appointment_letter.pdf",
+          "document_type": "appointment_letter",
+          "field": "drawing_revision",
+          "value": "Revision C",
+          "normalized": "C",
+          "confidence": 0.92,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                5.1936,
+                4.0663,
+                5.9306,
+                4.0646,
+                5.931,
+                4.2467,
+                5.194,
+                4.2484
+              ]
+            }
+          ],
+          "needs_review": false
+        }
+      ],
+      "needs_review": false,
+      "detail": "Drawing A-101 is Rev B; the appointment letter approves Rev C"
+    },
+    {
+      "id": "mismatch:unit_number:ejari.pdf",
+      "rule_id": "X1",
+      "type": "mismatch",
+      "severity": "blocker",
+      "field": "unit_number",
+      "documents": [
+        "ejari.pdf"
+      ],
+      "expected": "Unit 215",
+      "evidence": [
+        {
+          "file_name": "appointment_letter.pdf",
+          "document_type": "appointment_letter",
+          "field": "unit_number",
+          "value": "Unit 215",
+          "normalized": "215",
+          "confidence": 0.904,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                3.7765,
+                3.3553,
+                4.3473,
+                3.356,
+                4.3471,
+                3.5363,
+                3.7763,
+                3.5356
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "drawing_A-101.pdf",
+          "document_type": "drawing",
+          "field": "unit_number",
+          "value": "Unit 215",
+          "normalized": "215",
+          "confidence": 0.892,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                12.6541,
+                8.9414,
+                13.1147,
+                8.9438,
+                13.1141,
+                9.0666,
+                12.6535,
+                9.0642
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "ejari.pdf",
+          "document_type": "ejari",
+          "field": "unit_number",
+          "value": "251",
+          "normalized": "251",
+          "confidence": 0.972,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                3.448,
+                4.6397,
+                3.6881,
+                4.64,
+                3.6881,
+                4.7742,
+                3.448,
+                4.7737
+              ]
+            }
+          ],
+          "needs_review": false
+        }
+      ],
+      "needs_review": false,
+      "detail": "Ejari says 251; appointment letter and drawing A-101 say Unit 215"
+    }
+  ],
+  "review_items": [
+    {
+      "file_name": "drawing_A-101.pdf",
+      "field": "document_type",
+      "value": "drawing",
+      "confidence": 0.345,
+      "page": null
+    }
+  ]
+}

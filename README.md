@@ -122,6 +122,8 @@ Each pack includes `ground_truth.json` (the correct values and expected issues).
 ```
 Fitout-Preflight/
 ├── extraction/                  # Azure AI Content Understanding: analyzer + extraction code
+├── rules/                       # Rule engine: shared data models + deterministic checks
+├── tests/                       # Rule tests against ground truth
 ├── samples/
 │   ├── packs/                   # Synthetic permit packs for building and testing
 │   ├── holdout/                 # Reserved for the final test pack (added on test day only)
@@ -129,7 +131,8 @@ Fitout-Preflight/
 │   └── generate_packs.py
 ├── data/
 │   ├── raw/                     # Raw Azure results (+ raw_replacements/)
-│   └── extracted/               # Handover files the team builds on (+ extracted_replacements/)
+│   ├── extracted/               # Handover files the team builds on (+ extracted_replacements/)
+│   └── findings/                # Rule results for every pack (+ findings_replacements/)
 ├── docs/
 │   ├── extraction-accuracy.md   # Extraction accuracy report
 │   └── images/                  # Diagrams used in this README
@@ -138,7 +141,7 @@ Fitout-Preflight/
 └── README.md
 ```
 
-Folders for the rule engine, DDA guidance (RAG), the Streamlit interface and the FastAPI backend will be added as they are built.
+See [`rules/README.md`](rules/README.md) for the rules and the finding format. Folders for DDA guidance (RAG), the Streamlit interface and the FastAPI backend will be added as they are built.
 
 ---
 
@@ -195,7 +198,7 @@ We measure whether the tool actually helps, not just whether it runs:
 | Synthetic permit packs and ground truth | Done |
 | Azure resources (Foundry, models) | Done (temporary lab subscription) |
 | Content Understanding analyzer and extraction | Done |
-| Rule engine | In progress |
+| Rule engine | First version done (all sample packs match ground truth) |
 | DDA guideline index and cited explanations | In progress |
 | Correction-email agent | In progress |
 | Streamlit interface and FastAPI backend | In progress |

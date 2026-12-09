@@ -1,0 +1,140 @@
+{
+  "pack_id": "pack_05_tenant_mismatch",
+  "ruleset_version": "1.0",
+  "status": "not_ready",
+  "blocker_count": 1,
+  "warning_count": 0,
+  "findings": [
+    {
+      "id": "mismatch:tenant_name:drawing_A-101.pdf",
+      "rule_id": "X2",
+      "type": "mismatch",
+      "severity": "blocker",
+      "field": "tenant_name",
+      "documents": [
+        "drawing_A-101.pdf"
+      ],
+      "expected": "Copperleaf Home Store LLC",
+      "evidence": [
+        {
+          "file_name": "appointment_letter.pdf",
+          "document_type": "appointment_letter",
+          "field": "tenant_name",
+          "value": "Copperleaf Home Store LLC",
+          "normalized": "COPPERLEAF HOME STORE LLC",
+          "confidence": 0.862,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                1.0875,
+                3.357,
+                3.0162,
+                3.3533,
+                3.0166,
+                3.5367,
+                1.0879,
+                3.5404
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "drawing_A-101.pdf",
+          "document_type": "drawing",
+          "field": "tenant_name",
+          "value": "Olive & Oak Cafe LLC",
+          "normalized": "OLIVE & OAK CAFE LLC",
+          "confidence": 0.887,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                12.646,
+                8.5779,
+                13.8323,
+                8.5779,
+                13.8323,
+                8.7034,
+                12.646,
+                8.7034
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "ejari.pdf",
+          "document_type": "ejari",
+          "field": "tenant_name",
+          "value": "Copperleaf Home Store LLC",
+          "normalized": "COPPERLEAF HOME STORE LLC",
+          "confidence": 0.856,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                3.4474,
+                3.3362,
+                5.2214,
+                3.329,
+                5.222,
+                3.49,
+                3.448,
+                3.4971
+              ]
+            }
+          ],
+          "needs_review": false
+        },
+        {
+          "file_name": "noc.pdf",
+          "document_type": "noc",
+          "field": "tenant_name",
+          "value": "Copperleaf Home Store LLC",
+          "normalized": "COPPERLEAF HOME STORE LLC",
+          "confidence": 0.868,
+          "page": 1,
+          "regions": [
+            {
+              "page": 1,
+              "polygon": [
+                0.7757,
+                3.9148,
+                2.6995,
+                3.9124,
+                2.6997,
+                4.1003,
+                0.7759,
+                4.1027
+              ]
+            }
+          ],
+          "needs_review": false
+        }
+      ],
+      "needs_review": false,
+      "detail": "Drawing A-101 says Olive & Oak Cafe LLC; appointment letter, Ejari and NOC say Copperleaf Home Store LLC"
+    }
+  ],
+  "review_items": [
+    {
+      "file_name": "appointment_letter.pdf",
+      "field": "unit_number",
+      "value": "Unit 312",
+      "confidence": 0.416,
+      "page": 1
+    },
+    {
+      "file_name": "drawing_A-101.pdf",
+      "field": "document_type",
+      "value": "drawing",
+      "confidence": 0.494,
+      "page": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "result": {
+    "pack_id": "pack_04_old_revision",
+    "ruleset_version": "1.0",
+    "status": "ready",
+    "blocker_count": 0,
+    "warning_count": 0,
+    "findings": [],
+    "review_items": [
+      {
+        "file_name": "appointment_letter.pdf",
+        "field": "unit_number",
+        "value": "Unit F-08",
+        "confidence": 0.464,
+        "page": 1
+      }
+    ]
+  },
+  "diff": {
+    "cleared": [
+      "outdated_revision:drawing_revision:drawing_A-101.pdf"
+    ],
+    "opened": [],
+    "unchanged": []
+  }
+}

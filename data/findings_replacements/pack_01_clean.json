@@ -1,0 +1,243 @@
+{
+  "result": {
+    "pack_id": "pack_01_clean",
+    "ruleset_version": "1.0",
+    "status": "not_ready",
+    "blocker_count": 2,
+    "warning_count": 0,
+    "findings": [
+      {
+        "id": "unapproved_revision:drawing_revision:drawing_A-101.pdf",
+        "rule_id": "R2",
+        "type": "unapproved_revision",
+        "severity": "blocker",
+        "field": "drawing_revision",
+        "documents": [
+          "drawing_A-101.pdf"
+        ],
+        "expected": "Rev C",
+        "evidence": [
+          {
+            "file_name": "drawing_A-101.pdf",
+            "document_type": "drawing",
+            "field": "drawing_revision",
+            "value": "D",
+            "normalized": "D",
+            "confidence": 0.46,
+            "page": 1,
+            "regions": [
+              {
+                "page": 1,
+                "polygon": [
+                  12.6622,
+                  10.3451,
+                  12.7671,
+                  10.3405,
+                  12.7671,
+                  10.4644,
+                  12.6622,
+                  10.4711
+                ]
+              }
+            ],
+            "needs_review": true
+          },
+          {
+            "file_name": "noc.pdf",
+            "document_type": "noc",
+            "field": "drawing_revision",
+            "value": "Revision C",
+            "normalized": "C",
+            "confidence": 0.702,
+            "page": 1,
+            "regions": [
+              {
+                "page": 1,
+                "polygon": [
+                  4.7175,
+                  4.4171,
+                  5.4492,
+                  4.4175,
+                  5.4491,
+                  4.6113,
+                  4.7174,
+                  4.6109
+                ]
+              }
+            ],
+            "needs_review": false
+          }
+        ],
+        "needs_review": true,
+        "detail": "Drawing A-101 is Rev D, newer than the Rev C the NOC approves; the new revision needs approval"
+      },
+      {
+        "id": "mismatch:tenant_name:drawing_A-101.pdf",
+        "rule_id": "X2",
+        "type": "mismatch",
+        "severity": "blocker",
+        "field": "tenant_name",
+        "documents": [
+          "drawing_A-101.pdf"
+        ],
+        "expected": "Saffron Lane Trading LLC",
+        "evidence": [
+          {
+            "file_name": "appointment_letter.pdf",
+            "document_type": "appointment_letter",
+            "field": "tenant_name",
+            "value": "Saffron Lane Trading LLC",
+            "normalized": "SAFFRON LANE TRADING LLC",
+            "confidence": 0.904,
+            "page": 1,
+            "regions": [
+              {
+                "page": 1,
+                "polygon": [
+                  0.7778,
+                  0.4829,
+                  3.8525,
+                  0.4942,
+                  3.8515,
+                  0.7671,
+                  0.7768,
+                  0.7558
+                ]
+              }
+            ],
+            "needs_review": false
+          },
+          {
+            "file_name": "drawing_A-101.pdf",
+            "document_type": "drawing",
+            "field": "tenant_name",
+            "value": "Saffron Lane General Trading LLC",
+            "normalized": "SAFFRON LANE GENERAL TRADING LLC",
+            "confidence": 0.418,
+            "page": 1,
+            "regions": [
+              {
+                "page": 1,
+                "polygon": [
+                  12.6372,
+                  8.5812,
+                  14.486,
+                  8.5724,
+                  14.4867,
+                  8.7209,
+                  12.6379,
+                  8.7297
+                ]
+              }
+            ],
+            "needs_review": true
+          },
+          {
+            "file_name": "ejari.pdf",
+            "document_type": "ejari",
+            "field": "tenant_name",
+            "value": "Saffron Lane Trading LLC",
+            "normalized": "SAFFRON LANE TRADING LLC",
+            "confidence": 0.892,
+            "page": 1,
+            "regions": [
+              {
+                "page": 1,
+                "polygon": [
+                  3.4457,
+                  3.3335,
+                  5.0681,
+                  3.3309,
+                  5.0684,
+                  3.4957,
+                  3.446,
+                  3.4983
+                ]
+              }
+            ],
+            "needs_review": false
+          },
+          {
+            "file_name": "noc.pdf",
+            "document_type": "noc",
+            "field": "tenant_name",
+            "value": "Saffron Lane Trading LLC",
+            "normalized": "SAFFRON LANE TRADING LLC",
+            "confidence": 0.897,
+            "page": 1,
+            "regions": [
+              {
+                "page": 1,
+                "polygon": [
+                  0.7737,
+                  3.9124,
+                  2.5369,
+                  3.916,
+                  2.5365,
+                  4.1091,
+                  0.7733,
+                  4.1055
+                ]
+              }
+            ],
+            "needs_review": false
+          }
+        ],
+        "needs_review": true,
+        "detail": "Drawing A-101 says Saffron Lane General Trading LLC; appointment letter, Ejari and NOC say Saffron Lane Trading LLC"
+      }
+    ],
+    "review_items": [
+      {
+        "file_name": "drawing_A-101.pdf",
+        "field": "contractor_name",
+        "value": "Bluepoint Interiors LLC",
+        "confidence": 0.418,
+        "page": 1
+      },
+      {
+        "file_name": "drawing_A-101.pdf",
+        "field": "document_date",
+        "value": "2026-11-03",
+        "confidence": 0.612,
+        "page": 1
+      },
+      {
+        "file_name": "drawing_A-101.pdf",
+        "field": "drawing_number",
+        "value": "A-101",
+        "confidence": 0.404,
+        "page": 1
+      },
+      {
+        "file_name": "drawing_A-101.pdf",
+        "field": "drawing_revision",
+        "value": "D",
+        "confidence": 0.46,
+        "page": 1
+      },
+      {
+        "file_name": "drawing_A-101.pdf",
+        "field": "tenant_name",
+        "value": "Saffron Lane General Trading LLC",
+        "confidence": 0.418,
+        "page": 1
+      },
+      {
+        "file_name": "drawing_A-101.pdf",
+        "field": "unit_number",
+        "value": "Unit 117",
+        "confidence": 0.418,
+        "page": 1
+      }
+    ]
+  },
+  "diff": {
+    "cleared": [],
+    "opened": [
+      "mismatch:tenant_name:drawing_A-101.pdf",
+      "unapproved_revision:drawing_revision:drawing_A-101.pdf"
+    ],
+    "unchanged": []
+  }
+}
