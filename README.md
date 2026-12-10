@@ -122,6 +122,8 @@ Each pack includes `ground_truth.json` (the correct values and expected issues).
 ```
 Fitout-Preflight/
 ├── extraction/                  # Azure AI Content Understanding: analyzer + extraction code
+├── api/                         # FastAPI backend: upload, versions, re-check, audit log (see api/README.md)
+├── tests/                       # Backend tests, no Azure needed (pytest -q)
 ├── samples/
 │   ├── packs/                   # Synthetic permit packs for building and testing
 │   ├── holdout/                 # Reserved for the final test pack (added on test day only)
@@ -132,7 +134,9 @@ Fitout-Preflight/
 │   └── extracted/               # Handover files the team builds on (+ extracted_replacements/)
 ├── docs/
 │   ├── extraction-accuracy.md   # Extraction accuracy report
+│   ├── deployment.md            # Where FastAPI and Streamlit are hosted (Azure App Service) + local fallback
 │   └── images/                  # Diagrams used in this README
+├── Dockerfile                   # Optional container image for the API
 ├── requirements.txt
 ├── .env.example
 └── README.md
@@ -198,8 +202,8 @@ We measure whether the tool actually helps, not just whether it runs:
 | Rule engine | In progress |
 | DDA guideline index and cited explanations | In progress |
 | Correction-email agent | In progress |
-| Streamlit interface and FastAPI backend | In progress |
-| Deployment and monitoring | Planned |
+| Streamlit interface and FastAPI backend | In progress (FastAPI backend built and tested in `api/`, with placeholder checks and guidance until those modules land; Streamlit interface in progress) |
+| Deployment and monitoring | In progress (logging and Application Insights support built; App Service plan in `docs/deployment.md`, not yet deployed) |
 | Verify current DDA requirements | Planned |
 | Final end-to-end test pack | Planned |
 

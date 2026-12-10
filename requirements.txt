@@ -1,2 +1,12 @@
 requests
 python-dotenv
+# Backend (Person 5)
+fastapi
+uvicorn[standard]
+sqlmodel
+python-multipart
+azure-storage-blob
+azure-monitor-opentelemetry
+# Tests
+pytest
+httpx

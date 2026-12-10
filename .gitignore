@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Backend (api/): uploaded files and local database
+storage/
+fitout.db
+fitout.db-journal

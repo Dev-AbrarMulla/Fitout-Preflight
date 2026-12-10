@@ -1,0 +1,19 @@
+# Never in the image: secrets, local environment and local data
+.env
+.git
+.venv
+storage/
+fitout.db*
+**/__pycache__
+.pytest_cache/
+
+# Not needed by the API at runtime
+tests/
+docs/
+data/raw/
+data/raw_replacements/
+
+# Reserved for the team's final test: never in the image
+samples/holdout/
+data/raw_holdout/
+data/extracted_holdout/
