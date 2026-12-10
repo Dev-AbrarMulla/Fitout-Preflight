@@ -201,6 +201,21 @@ r = requests.put(f"{API}/packs/{pack_id}/documents/noc.pdf", files={"file": ("no
 
 Use `id` in the finding URLs. Show `needs_review: true` as "please confirm". `documents` are the files at fault; `values` gives what each document says (as written).
 
+**Confirm or correct a flagged value**
+
+For any field with `needs_review: true`, show the value with two buttons: **Confirm** and **Correct** (with a text box).
+
+```python
+url = f"{API}/packs/{pack_id}/documents/noc.pdf/fields/unit_number"
+r = requests.patch(url, json={"action": "confirm"}, headers=H).json()
+r = requests.patch(url, json={"action": "correct", "value": "Unit 204", "note": "Checked the paper copy"}, headers=H).json()
+# r = {"file_name", "field", "version", "extraction": {"mode": "reviewed", ...}, "result": <handover doc>, "changes": {...}}
+# r["result"]["fields"]["unit_number"] -> needs_review False, plus "reviewed": {"action", "by", "at", "note", "original_value"}
+# r["changes"] -> findings cleared/new after the re-check, same shape as after an upload
+```
+
+Fields: `document_type` (one of `appointment_letter`, `ejari`, `noc`, `drawing`, `other`), `unit_number`, `tenant_name`, `contractor_name`, `drawing_number`, `drawing_revision`, `document_date` (`YYYY-MM-DD`). Bad input returns 422 with a message to show the user. Replacing the file starts again from a fresh extraction, so earlier reviews of that file no longer apply.
+
 **Explain, draft, decide, resolve**
 
 ```python
