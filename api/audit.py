@@ -20,6 +20,8 @@ DRAFT_CREATED = "draft_created"
 DRAFT_APPROVED = "draft_approved"
 DRAFT_REJECTED = "draft_rejected"
 DEMO_LOADED = "demo_loaded"
+FIELD_CONFIRMED = "field_confirmed"
+FIELD_CORRECTED = "field_corrected"
 
 
 def log_event(

@@ -53,7 +53,7 @@ def test_sample_pack_ids_are_the_8_building_packs():
 def test_live_mode_calls_extract_file_once_with_the_uploaded_bytes(monkeypatch):
     calls = []
 
-    def fake_extract_file(path):
+    def fake_extract_file(path, raw_out=None):
         calls.append((path.name, path.read_bytes()))
         return {"file_name": path.name, "document_type": "noc", "fields": {}}
 
@@ -66,7 +66,7 @@ def test_live_mode_calls_extract_file_once_with_the_uploaded_bytes(monkeypatch):
 
 
 def test_live_mode_failure_is_a_502(monkeypatch):
-    def broken(path):
+    def broken(path, raw_out=None):
         raise KeyError("AZURE_CU_ENDPOINT")
 
     monkeypatch.setattr(settings, "extraction_mode", "live")

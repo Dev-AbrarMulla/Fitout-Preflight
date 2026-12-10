@@ -23,6 +23,14 @@ az account show --query "{name:name, id:id}" -o table      # the lab subscriptio
 az webapp list-runtimes --os linux -o table                 # check that PYTHON:3.12 is listed
 ```
 
+**Live extraction needs the analyzer in each new lab.** Lab resources are wiped between sessions, so every time you start a new lab, after setting `AZURE_CU_*` in `.env`, run this once from the repo root:
+
+```powershell
+python extraction\create_analyzer.py
+```
+
+It should end with `Status: Succeeded`. Without it, live uploads fail with 502 (analyzer `fitoutPermitPackV1` not found).
+
 Set the names once per PowerShell window. **Use the names your lab gives you**; these are examples. Web app names must be unique across Azure.
 
 ```powershell

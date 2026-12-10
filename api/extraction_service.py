@@ -15,6 +15,9 @@ log = logging.getLogger("fitout.extraction")
 tracer = trace.get_tracer("fitout")
 
 
+RAW_KEY = "_azure_raw"  # carries Azure's full answer from live mode to pipeline.ingest; never stored in the result
+
+
 class ExtractionError(Exception):
     status_code = 422  # no saved result for this file
 
@@ -61,10 +64,15 @@ def _live(data: bytes, file_name: str) -> tuple[dict, str]:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / file_name  # extract_file() takes the document's file name from the path
         path.write_bytes(data)
+        holder: dict = {}
         try:
-            return extract_file(path), "live"
+            doc = extract_file(path, raw_out=holder)
         except Exception as e:
             raise LiveExtractionError(f"Live extraction of {file_name!r} failed: {e!r}") from e
+    if "raw" in holder:
+        # Passed to pipeline.ingest, which stores it next to the PDF and removes it from the document
+        doc = {**doc, RAW_KEY: holder["raw"]}
+    return doc, "live"
 
 
 def extract(data: bytes, file_name: str, sample_pack_id: str | None = None, replacement: bool = False):

@@ -79,6 +79,13 @@ doc["fields"]["unit_number"]["normalized"]  # "204"
 doc["fields"]["unit_number"]["needs_review"]  # False
 ```
 
+To also keep Azure's full, unconverted answer (for checking what Azure actually returned when a value looks wrong):
+
+```python
+raw = {}
+doc = extract_file("uploads/noc.pdf", raw_out=raw)   # raw["raw"] is Azure's full JSON result
+```
+
 `doc` has the same shape as one entry in `"documents"` in `data/extracted/<pack_id>.json`. When a coordinator **replaces** a file, call `extract_file()` on the new file only and swap that one entry. The other documents don't need to be read again.
 
 Run the backend from the repo root so `extraction` can be imported, and make sure `.env` is set.

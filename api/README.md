@@ -94,6 +94,8 @@ FastAPI and Streamlit run as **two Azure App Service web apps** (Linux, Python 3
 | POST | `/findings/{finding_id}/draft` → a `pending` draft `{"id", "subject", "body", "to", ...}`; open findings only | Built |
 | POST | `/drafts/{draft_id}/approve`, `/reject` (optional body `{"note"}`) → the draft + `"sent": false`; pending drafts only | Built |
 | POST | `/findings/{finding_id}/resolve` body `{"note"}` (required) → status `resolved`; open findings only | Built |
+| PATCH | `/packs/{pack_id}/documents/{file_name}/fields/{field_name}` body `{"action": "confirm"\|"correct", "value"?, "note"?}` → a person confirms or corrects an extracted value of the latest version; it stops needing review, the original value is kept (`reviewed.original_value`), the reviewed result is saved as a new extraction (mode `reviewed`) and the pack is re-checked → `{"file_name", "field", "version", "extraction", "result", "changes"}`. Fields: `document_type`, `unit_number`, `tenant_name`, `contractor_name`, `drawing_number`, `drawing_revision`, `document_date` (YYYY-MM-DD) | Built |
+| GET | `/packs/{pack_id}/documents/{file_name}/azure-result` (`?version=n`) → Azure's full, unconverted answer (live mode only; 404 in saved mode) | Built |
 | GET | `/packs/{pack_id}/audit` | Built |
 | POST | `/demo/load/{sample_pack_id}` (`?with_replacement=true`) → loads a sample pack through the normal upload path (one multi-file upload), then optionally each file in `samples/replacements/<pack>` as a replacement | Built |
 

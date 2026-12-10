@@ -1,15 +1,24 @@
 """Upload or replace one file, then re-check the pack. Used by the API and the demo loader."""
+import copy
 import hashlib
+import json
+from datetime import date
 
+from fastapi import HTTPException
 from sqlmodel import Session
 
 from api import audit
 from api import repository as repo
 from api.config import settings
-from api.extraction_service import extract
+from api.extraction_service import RAW_KEY, extract
 from api.integrations import run_checks
-from api.models import Document, DocumentVersion, Extraction, Finding, Pack
-from api.storage import get_storage, version_key
+from api.models import Document, DocumentVersion, Extraction, Finding, Pack, utcnow
+from api.storage import get_storage, raw_result_key, version_key
+from extraction.build_handover import normalise
+
+DOCUMENT_TYPES = ("appointment_letter", "ejari", "noc", "drawing", "other")
+REVIEWABLE_FIELDS = ("document_type", "unit_number", "tenant_name", "contractor_name",
+                     "drawing_number", "drawing_revision", "document_date")
 
 
 def version_out(version: DocumentVersion, extraction: Extraction | None) -> dict:
@@ -81,10 +90,14 @@ def ingest(session: Session, pack: Pack, files: list[tuple[str, bytes, Document 
 
     documents = []
     for file_name, data, document, result, source, duration_ms in extracted:
+        raw = result.pop(RAW_KEY, None)  # live mode only: Azure's full answer, kept as a file, not in the result
         action = audit.DOCUMENT_REPLACED if document else audit.DOCUMENT_UPLOADED
         document = document or repo.create_document(session, pack.id, file_name)
         key = version_key(pack.id, file_name, document.latest_version + 1)
         get_storage().save(key, data)
+        if raw is not None:
+            get_storage().save(raw_result_key(pack.id, file_name, document.latest_version + 1),
+                               json.dumps(raw, indent=2).encode("utf-8"))
         sha256 = hashlib.sha256(data).hexdigest()
         version = repo.add_version(session, document, key, sha256, len(data), user)
         extraction = repo.save_extraction(session, version.id, settings.extraction_mode, source, duration_ms, result)
@@ -99,6 +112,69 @@ def ingest(session: Session, pack: Pack, files: list[tuple[str, bytes, Document 
     changes = recheck(session, pack, user)
     response = {  # built before commit: committing expires the loaded rows
         "documents": documents,
+        "changes": {bucket: [f.model_dump() for f in found] for bucket, found in changes.items()},
+    }
+    session.commit()
+    return response
+
+
+def review_field(session: Session, pack: Pack, document: Document, field: str, action: str,
+                 value: str | None, note: str | None, user: str) -> dict:
+    """A person confirms or corrects one extracted value of the latest version, then the pack is re-checked.
+
+    The original extraction is kept; the reviewed result is saved as a new extraction of the same version
+    (mode "reviewed"), so the checks use it from now on. Replacing the file starts again from a fresh extraction.
+    """
+    if field not in REVIEWABLE_FIELDS:
+        raise HTTPException(422, f"Unknown field {field!r}; choose one of {REVIEWABLE_FIELDS}")
+    value = value.strip() if isinstance(value, str) else None
+    if action == "correct" and not value:
+        raise HTTPException(422, "A correction needs a non-empty value")
+    if action == "correct" and field == "document_type" and value not in DOCUMENT_TYPES:
+        raise HTTPException(422, f"document_type must be one of {DOCUMENT_TYPES}")
+    if action == "correct" and field == "document_date":
+        try:
+            date.fromisoformat(value)
+        except ValueError:
+            raise HTTPException(422, "document_date must be YYYY-MM-DD, e.g. 2026-11-09") from None
+
+    version = repo.get_version(session, document.id, document.latest_version)
+    current = repo.get_extraction(session, version.id) if version else None
+    if current is None:
+        raise HTTPException(409, f"{document.file_name!r} has no extraction to review")
+
+    result = copy.deepcopy(current.result)
+    reviewed = {"action": action, "by": user, "at": utcnow().isoformat(), "note": note}
+    if field == "document_type":
+        original = result.get("document_type")
+        result["document_type"] = original if action == "confirm" else value
+        result["document_type_needs_review"] = False
+        result["document_type_reviewed"] = {**reviewed, "original_value": original}
+        new_value = result["document_type"]
+    else:
+        entry = dict(result.setdefault("fields", {}).get(field) or
+                     {"value": None, "normalized": None, "confidence": None, "page": None, "regions": []})
+        original = entry.get("value")
+        if action == "correct":
+            entry["value"] = value
+            entry["normalized"] = normalise(value, field)
+        entry["needs_review"] = False
+        entry["reviewed"] = {**reviewed, "original_value": original}
+        result["fields"][field] = entry
+        new_value = entry["value"]
+
+    extraction = repo.save_extraction(session, version.id, "reviewed", f"{action} by {user}", 0.0, result)
+    audit.log_event(
+        session, audit.FIELD_CONFIRMED if action == "confirm" else audit.FIELD_CORRECTED, user, pack.id,
+        document.file_name, {"version": version.version, "field": field, "original_value": original,
+                             "value": new_value, "note": note},
+    )
+    changes = recheck(session, pack, user)
+    response = {  # built before commit: committing expires the loaded rows
+        "file_name": document.file_name,
+        "field": field,
+        **version_out(version, extraction),
+        "result": result,
         "changes": {bucket: [f.model_dump() for f in found] for bucket, found in changes.items()},
     }
     session.commit()

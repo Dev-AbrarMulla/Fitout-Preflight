@@ -10,6 +10,11 @@ def version_key(pack_id: str, file_name: str, version: int) -> str:
     return f"{pack_id}/{file_name}/v{version}/{file_name}"
 
 
+def raw_result_key(pack_id: str, file_name: str, version: int) -> str:
+    """Where Azure's full answer for one version is kept (live mode only), next to the PDF."""
+    return f"{pack_id}/{file_name}/v{version}/azure_result.json"
+
+
 def _check_key(key: str) -> str:
     path = PurePosixPath(key)
     if path.is_absolute() or not path.parts or any(p == ".." or "\\" in p or ":" in p for p in path.parts):
